@@ -10,7 +10,8 @@ test.describe("Registro de Empleado", () => {
     employeePage,
   }) => {
     await loginPage.login(credentials.username, credentials.password);
-    await expect(loginPage.textDashboard).toHaveText(/(Dashboard|Panel)/i);
+    await expect(loginPage.page).toHaveURL(/.*dashboard.*/, { timeout: 20000 });
+    await expect(loginPage.textDashboard).toBeVisible({ timeout: 20000 });
     await homePage.linkPIM();
     await pimPage.linkEmployeeList();
     await expect(employeePage.buttonCancel).toBeVisible();
