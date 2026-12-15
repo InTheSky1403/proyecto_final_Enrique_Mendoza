@@ -1,6 +1,6 @@
 
 import { test as base, expect} from '@playwright/test';
-import { LoginPage } from '../Pages/LoginPage.js';
+import { LoginPage } from '../pages/LoginPage.js';
 import { HomePage } from '../pages/HomePage.js';
 import { PIMPage } from '../pages/PIMPage.js';
 import { EmployeePage } from '../pages/EmployeePage.js';
