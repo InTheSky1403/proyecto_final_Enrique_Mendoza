@@ -12,6 +12,9 @@ on:
 jobs:
   suite-ui:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: "qa playwright"
     env:
       BASE_URL: ${{ vars.BASE_URL }}
       LOGIN_USER: ${{ secrets.LOGIN_USER }}
