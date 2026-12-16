@@ -45,4 +45,4 @@ jobs:
 
 
       - name: Ejecutar la suite
-        run: npx playwright test --project=chromium --grep-invert
+        run: npx playwright test --project=chromium
