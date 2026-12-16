@@ -1,3 +1,5 @@
+[![CI - Verificación inicial](https://github.com/InTheSky1403/proyecto_final_Enrique_Mendoza/actions/workflows/ci.yml/badge.svg)](https://github.com/InTheSky1403/proyecto_final_Enrique_Mendoza/actions/workflows/ci.yml)
+
 # proyecto\_final\_Enrique\_Mendoza
 
 ## ¿De qué trata?

@@ -1,17 +1,23 @@
-name: CI - Verificación inicial
+name: CI - Suite UI
 
 
 on:
   push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
   workflow_dispatch:
 
 
 jobs:
-  verificar:
+  suite-ui:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: "qa playwright"
+    env:
+      BASE_URL: ${{ vars.BASE_URL }}
+      LOGIN_USER: ${{ secrets.LOGIN_USER }}
+      LOGIN_PASSWORD: ${{ secrets.LOGIN_PASSWORD }}
+      USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
+      CONFIRM_USER_PASSWORD: ${{ secrets.CONFIRM_USER_PASSWORD }}
     steps:
       - name: Descargar el código
         uses: actions/checkout@v6
@@ -27,5 +33,13 @@ jobs:
         run: npm ci
 
 
-      - name: Listar las pruebas
-        run: npx playwright test --list
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+
+
+      - name: Probar el inicio de sesión
+        run: npx playwright test --project=chromium -g "EMP001 - Inicio de sesión exitoso"
+
+
+      - name: Ejecutar la suite
+        run: npx playwright test --project=chromium --grep-invert
