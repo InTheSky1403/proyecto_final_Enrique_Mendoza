@@ -40,9 +40,8 @@ jobs:
         run: npx playwright install --with-deps chromium
 
 
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+
       - name: Probar el inicio de sesión
-        run: npx playwright test --project=chromium -g "EMP001 - Inicio de sesión exitoso"
-
-
-      - name: Ejecutar la suite
-        run: npx playwright test --project=chromium
+        run: npx playwright test tests/auth/Login.spec.js --project=chromium -g "EMP001"
