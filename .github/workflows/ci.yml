@@ -40,8 +40,8 @@ jobs:
         run: npx playwright install --with-deps chromium
 
 
-      - name: Instalar Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Instalar navegadores
+        run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Probar el inicio de sesión
-        run: npx playwright test tests/auth/Login.spec.js --project=chromium -g "EMP001"
+        run: npx playwright test tests/auth/Login.spec.js --project=chromium --project=firefox --project=webkit -g "EMP001"
